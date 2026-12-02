@@ -133,6 +133,11 @@ pub fn preset(card: &Card) -> Option<Preset> {
     };
     // DLSS frame generation: RTX 40 and 50 only
     let fg = series >= 40;
+    // RTX 20/30: AMD's FSR 3 frame generation (2x) on DLSS's upscaling, as play-nvidia.ps1's `-FgType fsr`
+    // sets it up; it needs AMD's files (Get-AMD-FSR.cmd), and without them the layer leaves it off and says
+    // so at the start. Not on cards under 7.5 GB: generated frames cost card memory they do not have.
+    // `VICTORY_FSR_FG_AUTO=0` leaves it out of the auto profile.
+    let fsr_fg = !fg && gb >= 7.5 && fsr_fg_auto();
     let mut more = LOOK.to_string();
     if rt {
         more.push(',');
@@ -142,7 +147,13 @@ pub fn preset(card: &Card) -> Option<Preset> {
     let args = format!(
         "{}-Dlss {dlss}{} -Preload -More {more}",
         if series_x { "" } else { "-SeriesS " },
-        if fg { " -FrameGen" } else { "" }
+        if fg {
+            " -FrameGen"
+        } else if fsr_fg {
+            " -FrameGen -FgType fsr"
+        } else {
+            ""
+        }
     );
     let nice = match dlss {
         "ultraperformance" => "DLSS Ultra Performance",
@@ -155,17 +166,30 @@ pub fn preset(card: &Card) -> Option<Preset> {
         short_name(&card.name),
         if series_x { "Series X" } else { "Series S" },
         if rt { "on" } else { "off" },
-        if fg { ", frame gen" } else { "" }
+        if fg {
+            ", frame gen"
+        } else if fsr_fg {
+            ", FSR frame gen"
+        } else {
+            ""
+        }
     );
     let mut note = String::new();
     if !rt {
         note.push_str("Ray tracing is off on this card (too slow or too little memory): light looks flatter. ");
     }
-    if !fg {
+    if fsr_fg {
+        note.push_str("Frame generation is AMD's FSR 3 on RTX 20/30: run Get-AMD-FSR.cmd once for its files. ");
+    } else if !fg {
         note.push_str("No frame generation on RTX 20/30. ");
     }
     note.push_str("First start makes every shader: it can take a while.");
     Some(Preset { label, args, note })
+}
+
+/// Off only with `VICTORY_FSR_FG_AUTO=0`: FSR 3 frame generation in RTX 20/30 auto profiles.
+fn fsr_fg_auto() -> bool {
+    !std::env::var_os("VICTORY_FSR_FG_AUTO").is_some_and(|v| v == "0")
 }
 
 fn short_name(name: &str) -> String {
@@ -347,5 +371,16 @@ mod tests {
         assert!(!preset(&card("NVIDIA GeForce RTX 2060", 6)).unwrap().args.contains("BVH_BUILDER"));
         assert!(preset(&card("NVIDIA GeForce RTX 4090", 24)).unwrap().args.starts_with("-Dlss"));
         assert!(preset(&card("NVIDIA GeForce GTX 1080", 8)).is_none());
+    }
+
+    #[test]
+    fn rtx_20_and_30_get_fsr_frame_gen() {
+        let p = preset(&card("NVIDIA GeForce RTX 3070", 8)).unwrap();
+        assert!(p.args.contains(" -FrameGen -FgType fsr ") && p.label.contains("FSR frame gen"));
+        // too little card memory: none
+        assert!(!preset(&card("NVIDIA GeForce RTX 2060", 6)).unwrap().args.contains("-FrameGen"));
+        // RTX 40/50 keep DLSS frame generation
+        let p = preset(&card("NVIDIA GeForce RTX 4060", 8)).unwrap();
+        assert!(p.args.contains(" -FrameGen ") && !p.args.contains("-FgType"));
     }
 }
