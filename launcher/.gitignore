@@ -1,0 +1,8 @@
+target/
+target-xsp/
+assets/
+reference.txt
+launcher.cfg
+playtime.txt
+integrity.log
+Cargo.lock

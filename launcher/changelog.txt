@@ -1,0 +1,45 @@
+# LNX-XSP update log, newest first. "## date | tag | title", then "- " lines.
+## 2026-12-03 | v0.5 | Real textures on 8 GB cards
+- Waiting textures show a tiny copy of themselves instead of grey: no more white ground, black roofs or ashen skin (from Darner)
+- Textures without room on the card go to the PC's memory and load sooner
+- No more texture flicker (textures are no longer unloaded and reloaded)
+- No grey squares on trees while leaves load
+- A crash in some shops is gone
+- HELP button next to Launch arguments: common switches with an ADD button
+## 2026-12-03 | v0.4-test | Stable on 8 GB, true colors, AMD FSR
+- No more GPU crash after about 6 minutes (a compute pass read a slot that was never filled and hung the card)
+- Unused textures leave video memory: about 1 GB back on 8 GB cards, the world is no longer white or grey, higher fps
+- Skin and colors are right (skin rendered pale/white before)
+- No more green speckles on clothes and cars (texture memory reuse off)
+- Cards without DLSS (GTX, Radeon, Arc): AMD FSR upscaling, with a GET FSR FILES button
+- Less RAM used by file reads
+## 2026-12-02 | v0.3-test | Faster loading
+- Shader cache packed into one file: no more opening 130,000 small files (first start packs it once, a few minutes)
+- Windows search keeps pointing at your LNX-XSP, not at another copy you opened once
+- A launcher built from the source finds the port by itself (PLAY was UNAVAILABLE)
+## 2026-12-02 | v0.2-test | Easier for testers
+- Settings picked for your card: every RTX 20, 30, 40 and 50 (older cards later)
+- Ray tracing and the look fixes really turn on now (v0.1's profiles left RT off: flat, pale light)
+- Asks for your game folder on first start; a button fetches the DLSS files
+- COPY LOG: one report (no personal info) to send when it crashes
+- UPDATE in the game's settings: newest version downloaded (or pulled and built), launcher restarted
+- Art and icon from your own game files (window, taskbar, Windows search): nothing to download
+- Windows search finds LNX-XSP by itself (Start menu entry made at start)
+- Launch arguments: type -WarmAll (or -NoFG, VICTORY_...=1) and it adds to the profile
+- Help text on dark panels, readable on any art
+- Progress panel updated to today's values, built into the launcher
+## 2026-12-02 | v0.1-test | First download, launcher included
+- Prebuilt release: unzip, pick your game folder, press PLAY (no Rust, no build)
+- Geometry shaders translate: 25,984 of 25,985 shaders (port of ReVIctory's work)
+- Profiles tested on an 8 GB card: Series S + DLSS Quality + frame gen recommended
+- -Dlss and -SeriesS given at launch now beat the saved F1 choice
+## 2026-12-01 | one = main | Smoother, steadier
+- main is now one: everything merged, native RT on
+- Full warm-up (-WarmAll): no pipeline freezes while driving
+- -Smooth: shorter waits on pipelines and screens
+- True fullscreen without the taskbar
+- 4K tests, RT on and off (8 GB is too little for 4K)
+## 2026-11-30 | native RT | Ray tracing on the RT cores
+- The title's ray tracing runs as DXR: 22-23 fps on an RTX 5060 Ti (45 with frame gen)
+- New memory resident at creation: no MakeResident stalls on 8 GB cards
+- LNX-XSP launcher and the preload window

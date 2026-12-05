@@ -1,0 +1,20 @@
+# Where this build stands, on the progress scale. The launcher reads this file at start
+# (one beside the exe wins; else the copy built into the launcher).
+# milestone: Groundwork, Exe runs, First frame, Main menu, In the world, Playable, Complete
+# The four tracks only count once the milestone is Playable (50 to 100 points). Each is 0 to 1.
+milestone = Playable
+updated = 2026-12-02
+# story: 0.333 = prologue and city intro cleared, free roam reached at night (2 of 6 steps)
+story = 0.333
+# rendering: 0.77 = native ray tracing on the RT cores (lights, shadows, skin); geometry shaders translate
+# (25,984 of 25,985 shaders; the last one is never used in play); speckles on car paint at night, some billboards
+# drawn black or grey
+rendering = 0.77
+# performance_fps: 18 = driving at night 14-21 fps, RT on, Series S, DLSS Performance, no frame gen (RTX 5060 Ti 8 GB);
+# 22-23 standing with DLSS Ultra Performance; 28-47 shown with frame gen 2x.
+# The 4K test (1440p -> 4K, DLSS Quality, no frame gen) does not fit in 8 GB: 7 fps RT on, 9-15 RT off.
+performance_fps = 18
+# stability: 0.57 = 20-minute sessions and a 25-minute unattended walk (2026-12-02) without a crash; 0 pipeline
+# freezes after -WarmAll; a 4K output runs out of memory on 8 GB, and the 4K test without RT stopped at a cutscene movie
+stability = 0.57
+note = Self-assessed on our 8 GB settings.
