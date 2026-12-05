@@ -1,4 +1,4 @@
-# LNX-victory
+# LNX-xsp
 
 A compatibility layer that runs Xbox Series X|S software natively on Windows, from files you supply:
 the console's shaders are translated to DXIL and its runtime is rebuilt on Direct3D 12. It merges the
