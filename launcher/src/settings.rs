@@ -447,10 +447,10 @@ fn tick(ui: &mut egui::Ui, right: f32, cy: f32, on: bool, enabled: bool) -> bool
     resp.clicked() && enabled
 }
 
-/// The port folder auto update keeps current (a clone of LNX-victory).
+/// The port folder auto update keeps current (a clone of LNX-xsp).
 pub const PORT_DIR: &str = r"E:\XCL\wt-one";
 
-/// Auto update: fetches LNX-victory main; when it is ahead, pulls it (fast-forward only, never over
+/// Auto update: fetches LNX-xsp main; when it is ahead, pulls it (fast-forward only, never over
 /// local changes) and rebuilds the port. Skips the build while the game runs (its exe is in use).
 pub fn update_job(out: Arc<Mutex<String>>, ctx: egui::Context) {
     std::thread::spawn(move || {
@@ -463,23 +463,23 @@ pub fn update_job(out: Arc<Mutex<String>>, ctx: egui::Context) {
         if portable().is_some() {
             return set("Looks for a newer version at every start; UPDATE below installs it".into());
         }
-        set("Checking LNX-victory for updates…".into());
+        set("Checking LNX-xsp for updates…".into());
         let branch = run("git", &["branch", "--show-current"]).map(|o| text(&o)).unwrap_or_default();
         if branch.is_empty() {
             return set("The port folder is not on a branch: no update".into());
         }
         if !matches!(run("git", &["fetch", "--quiet", "lnx", &branch]), Ok(o) if o.status.success()) {
-            return set("Could not reach LNX-victory on GitHub (offline?)".into());
+            return set("Could not reach LNX-xsp on GitHub (offline?)".into());
         }
         let n: u32 = run("git", &["rev-list", "--count", "HEAD..FETCH_HEAD"]).map(|o| text(&o).parse().unwrap_or(0)).unwrap_or(0);
         if n == 0 {
-            return set(format!("Up to date with LNX-victory {branch}"));
+            return set(format!("Up to date with LNX-xsp {branch}"));
         }
         let dirty = run("git", &["status", "--porcelain", "--untracked-files=no"]).map(|o| !text(&o).is_empty()).unwrap_or(true);
         if dirty {
-            return set(format!("{n} new commits on LNX-victory {branch}. Not pulled: the port folder has local changes"));
+            return set(format!("{n} new commits on LNX-xsp {branch}. Not pulled: the port folder has local changes"));
         }
-        set(format!("Pulling {n} new commits from LNX-victory…"));
+        set(format!("Pulling {n} new commits from LNX-xsp…"));
         if !matches!(run("git", &["merge", "--ff-only", "FETCH_HEAD"]), Ok(o) if o.status.success()) {
             return set("Pull failed (history moved?). Nothing was changed".into());
         }
@@ -609,7 +609,7 @@ impl App {
                 let dir = self.cfg.game_dir.clone();
                 // auto update + cloud saves (the cloud box is only for show)
                 let upd = self.update.lock().unwrap().clone();
-                let desc = if upd.is_empty() { "Pull the latest LNX-victory and rebuild the port at every start".to_string() } else { upd };
+                let desc = if upd.is_empty() { "Pull the latest LNX-xsp and rebuild the port at every start".to_string() } else { upd };
                 self.row(ui, x0, x1, top, "Enable automatic updates", &desc);
                 if tick(ui, x1, top + 22.0, self.cfg.auto_update, true) {
                     self.cfg.auto_update = !self.cfg.auto_update;
@@ -618,7 +618,7 @@ impl App {
                         update_job(self.update.clone(), ctx.clone());
                     }
                 }
-                // UPDATE: the newest LNX-victory (release zip, or source pulled and built), then a restart
+                // UPDATE: the newest LNX-xsp (release zip, or source pulled and built), then a restart
                 let st = self.port_update.lock().unwrap().clone();
                 let line = if st.line.is_empty() { format!("This is {}. CHECK looks for a newer one", crate::update::RELEASE) } else { st.line.clone() };
                 self.row(ui, x0, x1, top + 44.0, "Update the port", &line);
@@ -803,7 +803,7 @@ impl App {
 - It includes no game files. You need your own legally obtained copy of the game; the pictures shown here
   are read from that copy on your PC at start and are never copied or shared.
 - It only starts compatibility layers (\"ports\") built on this PC. Those are third-party open-source projects
-  (GPL-3.0) with their own authors and licenses; LNX-victory credits each fork it takes code from.
+  (GPL-3.0) with their own authors and licenses; LNX-xsp credits each fork it takes code from.
 - No online play, no cheats for online modes, no piracy: do not use it to get around protections or to
   share copyrighted content.
 - Provided as is, without any warranty. Running console code through a port can crash, hang or corrupt saves:

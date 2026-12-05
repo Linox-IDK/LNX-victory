@@ -1,4 +1,4 @@
-// UPDATE (game settings): brings the port to the newest LNX-victory, then restarts the launcher.
+// UPDATE (game settings): brings the port to the newest LNX-xsp, then restarts the launcher.
 //
 // Two kinds of install:
 // - a release zip (no .git): the newest release's zip is downloaded from GitHub, unpacked over this folder
@@ -12,7 +12,7 @@ use std::process::Command;
 use std::sync::{Arc, Mutex};
 
 const NO_WINDOW: u32 = 0x0800_0000;
-const REPO: &str = "Linox-IDK/LNX-victory";
+const REPO: &str = "Linox-IDK/LNX-xsp";
 /// The release this launcher ships in. Set when a release is made.
 pub const RELEASE: &str = "v0.5";
 
@@ -114,7 +114,7 @@ fn is_source(root: &Path) -> bool {
 }
 
 /// What a source checkout updates from: its branch's upstream, else main on the remote that points at
-/// LNX-victory (origin in a plain clone).
+/// LNX-xsp (origin in a plain clone).
 fn upstream(root: &Path) -> Option<String> {
     if let Some(u) = run(root, "git", &["rev-parse", "--abbrev-ref", "@{u}"]).filter(|o| o.status.success()).map(|o| out(&o)) {
         if !u.is_empty() {
@@ -164,7 +164,7 @@ pub fn check(root: PathBuf, s: Shared, ctx: eframe::egui::Context) {
         set(&s, &ctx, |st| st.line = "Looking for a newer version…".into());
         if is_source(&root) {
             let Some(target) = upstream(&root) else {
-                return set(&s, &ctx, |st| st.line = "No GitHub remote of LNX-victory in this folder: no update".into());
+                return set(&s, &ctx, |st| st.line = "No GitHub remote of LNX-xsp in this folder: no update".into());
             };
             let remote = target.split('/').next().unwrap_or("origin").to_string();
             if !run(&root, "git", &["fetch", "--quiet", &remote]).is_some_and(|o| o.status.success()) {
@@ -242,7 +242,7 @@ pub fn start(root: PathBuf, s: Shared, ctx: eframe::egui::Context) {
         });
         if is_source(&root) {
             set(&s, &ctx, |st| st.line = "Pulling the newest source…".into());
-            let Some(target) = upstream(&root) else { return fail("No GitHub remote of LNX-victory in this folder".into()) };
+            let Some(target) = upstream(&root) else { return fail("No GitHub remote of LNX-xsp in this folder".into()) };
             if !run(&root, "git", &["merge", "--ff-only", &target]).is_some_and(|o| o.status.success()) {
                 return fail("Pull failed (local changes, or the history moved). Nothing was changed".into());
             }

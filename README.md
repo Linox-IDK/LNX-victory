@@ -17,7 +17,7 @@ Discord: [LNX-Victory](https://discord.gg/fgyJvAacxV): post your specs, fps and 
 
 ## Quick start
 
-1. Download the newest zip from [Releases](https://github.com/Linox-IDK/LNX-victory/releases) and unzip it
+1. Download the newest zip from [Releases](https://github.com/Linox-IDK/LNX-xsp/releases) and unzip it
    anywhere (keep the folder as it is).
 2. Open **`LNX-XSP.exe`** and pick your game folder (the one with `game.exe`). It asks once.
 3. Press **GET DLSS FILES** once (NVIDIA's files, about 70 MB), or on a card without DLSS **GET FSR FILES**
@@ -64,7 +64,7 @@ ray tracing on (known issue); turn it off for a clean look indoors.
 - Cards without DLSS (GTX, Radeon, Arc): AMD FSR upscaling, picked by the launcher.
 - Less RAM used by file reads.
 
-Older versions: [Releases](https://github.com/Linox-IDK/LNX-victory/releases) and `launcher/changelog.txt`.
+Older versions: [Releases](https://github.com/Linox-IDK/LNX-xsp/releases) and `launcher/changelog.txt`.
 
 ## Requirements
 
